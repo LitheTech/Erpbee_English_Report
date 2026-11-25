@@ -122,6 +122,9 @@ table td {
                 {% if (!is_null(filters.employment_type)) { %}
                     <th colspan="1" style="text-align: left;"><font size="2%">Employee: {%= filters.employment_type %}</font></th>
                 {% } %}
+                {% if (!is_null(filters.religion)) { %}
+                    <th colspan="1" style="text-align: left;"><font size="2%">Religion: {%= filters.religion %}</font></th>
+                {% } %}
 			</tr>
 			<tr style="height: 10px;">
 				<th>Sl No</th>

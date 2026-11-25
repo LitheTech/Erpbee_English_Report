@@ -40,7 +40,7 @@ def execute(filters= None):
 		acctual_lunch=get_lunch_tr_allowance(ss.name)+get_lunch(ss.name)+get_convanse(ss.name)
 		if acctual_lunch is None:
 			acctual_lunch=0
-		leaves=frappe.db.sql('''select lt.name leave_name, ifnull(tot_lv,0) total_leaves from `tabLeave Type` lt left join  (select lti.name, count(a.attendance_date) tot_lv from `tabLeave Type` lti join tabAttendance a on lti.name = a.leave_type where a.employee=%s and a.status="On Leave" and a.attendance_date between %s and %s group by lti.name) ali on lt.name = ali.name;''',(ss.employee,ss.start_date,ss.end_date), as_dict=1)
+		leaves=frappe.db.sql('''select lt.name leave_name, ifnull(tot_lv,0) total_leaves from `tabLeave Type` lt left join  (select lti.name, count(a.attendance_date) tot_lv from `tabLeave Type` lti join tabAttendance a on lti.name = a.leave_type where a.employee=%s and a.docstatus=1 and a.status="On Leave" and a.attendance_date between %s and %s group by lti.name) ali on lt.name = ali.name;''',(ss.employee,ss.start_date,ss.end_date), as_dict=1)
 		CL,EL,ML,SL,OL=0,0,0,0,0
 		for l in leaves:
 			if l.leave_name=="CL":
@@ -63,7 +63,7 @@ def execute(filters= None):
 
 
 		else:
-			ot_hours = frappe.db.sql("""SELECT SUM(case when rounded_ot>%s then %s else rounded_ot end) FROM `tabAttendance` where status not in ('Holiday','Weekly Off') and employee=%s AND attendance_date between %s and %s group by employee""",
+			ot_hours = frappe.db.sql("""SELECT SUM(case when rounded_ot>%s then %s else rounded_ot end) FROM `tabAttendance` where status not in ('Holiday','Weekly Off') and employee=%s AND docstatus=1 AND attendance_date between %s and %s group by employee""",
 				(hours_for_ot,hours_for_ot,ss.employee, ss.start_date, ss.end_date))
 			overtime_hours = ot_hours[0][0] if ot_hours else 0  
 			ot_amount=(ot_hours[0][0] if ot_hours else 0  )*float(ss.overtime_rate)
@@ -306,7 +306,7 @@ def get_allowance(ss):
 
 
 def off_days(employee, start_date, end_date):
-	return frappe.db.sql("""SELECT COUNT(*) FROM `tabAttendance` as a where a.employee='%s' and status IN('Weekly Off', 'Holiday') and a.attendance_date BETWEEN '%s' AND '%s'""" % (employee, start_date, end_date))[0][0]
+	return frappe.db.sql("""SELECT COUNT(*) FROM `tabAttendance` as a where a.employee='%s' and status IN('Weekly Off', 'Holiday') and a.docstatus=1 and a.attendance_date BETWEEN '%s' AND '%s'""" % (employee, start_date, end_date))[0][0]
 
 
 # def on_leave(employee, start_date, end_date):

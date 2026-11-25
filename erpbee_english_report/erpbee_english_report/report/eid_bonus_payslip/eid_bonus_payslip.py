@@ -122,6 +122,7 @@ def get_conditions(filters):
 		if (filters["employee_type"]=="Left"):
 			conditions += " and emp.status='Left'"
 
+	if filters.get("religion"): conditions += " and emp.religion='%s'" % filters["religion"]
 	# if filters.get("employee"): conditions += " and ssa.employee in %s'" % filters["employee"]
 
 

@@ -17,7 +17,7 @@ frappe.query_reports["Eid Bonus Payslip"] = {
 			"fieldname":"occasion",
 			"label":__("Occasion"),
 			"fieldtype":"Select",
-			"options":["EID-UL-FITR","EID-UL-AZHA","Advance Salary (Basic)"],
+			"options":["EID-UL-FITR","EID-UL-AZHA","1st Bonus","2nd Bonus","Advance Salary (Basic)"],
 			"default": "Active",
 			"width": "100px"
 		},
@@ -104,6 +104,14 @@ frappe.query_reports["Eid Bonus Payslip"] = {
 			// 	// "options": "Designation",
 			// 	"wildcard_filter": 0
 			//    },
+			{
+				"fieldname":"religion",
+				"label":__("Religion"),
+				"fieldtype":"Select",
+				"options":["Islam","Hindu","Buddhism","Christianity",""],
+				// "default": "Active",
+				// "width": "100px"
+			},
 			{
 				"fieldname": "section",
 				"fieldtype": "Link",
