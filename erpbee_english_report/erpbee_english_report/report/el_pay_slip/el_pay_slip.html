@@ -1,0 +1,131 @@
+{%
+	var report_columns = report.get_columns_for_print();
+	report_columns = report_columns.filter(col => !col.hidden);
+
+	if (report_columns.length > 20) {
+		frappe.throw(__("Too many columns. Export the report and print it using a spreadsheet application."));
+	}
+%}
+
+
+
+<style>
+    table {
+        border: 1px solid black;
+        width: 100%;
+        text-align: center;
+    }
+
+    th {
+        font-size: 20px;
+        border: 1px solid black;
+        background-color: none;
+    }
+
+    tr {
+        border: 1px solid black;
+        font-size: 23px;
+        text-align: center;
+    }
+
+    td {
+        border: 1px solid black;
+        font-size: 15px;
+		
+    }
+
+
+    .footer {
+        padding-top: 10mm;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: black;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .pagebreak {
+        clear: both;
+        page-break-after: always;
+    }
+    .box {
+            display: inline-block;
+            border: 1px solid black;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            width: 13px;
+        }
+
+/* Increase height of the 4th column */
+
+</style>
+
+{% var report_columns = report.get_columns_for_print(); %}
+{% report_columns = report_columns.filter(col => !col.hidden); %}
+
+{% if (report_columns.length > 50) { %}
+    {% frappe.throw(__("Too many columns. Export the report and print it using a spreadsheet application.")); %}
+{% } %}
+
+{% for(let m=0, k=data.length; m<k; m++) { %}
+<div style="height: 5cm; width: 95%;margin: 0;padding: 0;"></div>
+    <p style="font-weight: bold;"> {%= m+1 %} </p>
+
+
+	<table>
+		
+		<thead>
+            <tr style="border-bottom: none;">
+                <th colspan="8" style="text-align: center;font-weight: bold">
+                    {%= filters.company %} 
+                </th>
+            </tr>
+			<tr >
+                
+                <th class="text-center" colspan="8">
+                    Pay slip of Earn Leave Benefit Year Ended {%= filters.year %} 
+                </th>
+            </tr>
+            <tr>
+                <td colspan="2">Emp ID: {%= data[m].employee %}</td>
+                <td colspan="3" style="text-align: left;">Name: {%= data[m].employee_name %}</td>
+                <td colspan="3">Joining Date: {%= data[m].joining_date %}</td>
+            </tr>
+            <tr>
+                <td colspan="4">Designation: {%= data[m].designation %}</td>
+                <td colspan="4">Department: {%= data[m].department %}</td>
+            </tr>			
+			<tr >
+				<!-- <th>Sl No</th> -->
+				{% for (let i=5, l=report_columns.length-2; i<l; i++) { %}
+					<th class="text-center; font-size:10px">{%= report_columns[i].label %}</th>
+				{% } %}
+                
+			</tr>
+		</thead>
+		<tbody>
+                    <tr style="text-align: center;">
+                        {% for(let i=5, l=report_columns.length-2; i<l; i++) { %}
+                        <td style="text-align: center; height: 90px;">
+                            {% const fieldname = report_columns[i].fieldname; %}
+                            {% if (!is_null(data[m][fieldname])) { %}
+                                {%= frappe.format(data[m][fieldname], report_columns[i], {}, data[m]) %}
+                            {% } %}
+                        </td>
+                        {% } %}
+                    </tr>
+                
+        </tbody>
+	</table>
+
+    {% if (m!=k-1) { %}
+    <div class="pagebreak"></div>
+    {% } %}
+ 
+{% } %}
+
+
+

@@ -113,7 +113,7 @@ frappe.query_reports["EL Payment Sheet"] = {
 	,
 	onload: function() {
 		return  frappe.call({
-			method: "custom_erpnext.custom_erpnext.report.salary_details.salary_details.get_year_options",
+			method: "erpbee_english_report.erpbee_english_report.report.el_pay_slip.el_pay_slip.get_year_options",
 			callback: function(r) {
 				var year_filter = frappe.query_report.get_filter('year');
 				year_filter.df.options = r.message;
